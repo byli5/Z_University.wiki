@@ -41,4 +41,4 @@ JButton  按钮
 > 1）在进行除法运算时候，除数为0的情况。
 > 2）对于浮点数运算的处理
 
-![](https://github.com/byli5/image/blob/main/%E6%B5%81%E7%A8%8B%E5%9B%BE.png)
+![](https://github.com/byli5/image/blob/main/calculator.png)
