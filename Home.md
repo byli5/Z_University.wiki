@@ -84,9 +84,23 @@ if (validFlag) {
 BigDecimal number1 = new BigDecimal("0");
 BigDecimal number2 = new BigDecimal("0");
 
-4. 连乘积的问题。用第一次运算的结果作为下一次运算的操作数。
+4. 连乘积的问题 用第一次运算的结果作为下一次运算的操作数。
 解决方法：当一次运算结束后，将运算的结果赋值给number即可。
 number.append(result);
 
-
+5.关于小数点的问题
+ 1）当用户第一次只输入小数点不输入任何数字时，在文本框默认显示为"0."。
+ 2）一个操作数的小数点只能有一个，不能连续输入多个小数点
+具体代码：
+if (".".indexOf(label)>=0){
+	if (number.length()==0){
+		number.append("0.");
+	}else if (number.toString().indexOf(".")==-1){
+		number.append(".");
+	}else {
+		number.append("");
+	}
+}else {
+	number.append(label);
+}
 
