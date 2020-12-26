@@ -15,6 +15,9 @@
 **3.计算功能的实现**
    用户输入的是字符串，在运算之前，需要将其转换成其他数据类型，这里，需要将字符串转换成double值。
 
+
+***
+
 **2020.12.23 周三**
 
 > 1.界面设计
@@ -41,4 +44,4 @@ JButton  按钮
 > 1）在进行除法运算时候，除数为0的情况。
 > 2）对于浮点数运算的处理
 
-![](https://github.com/byli5/image/blob/main/calculator.png)
+![](![](https://github.com/byli5/image/blob/main/calculator.png))
