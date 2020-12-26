@@ -45,3 +45,48 @@ JButton  按钮
 > 2）对于浮点数运算的处理
 
 ![](![](https://github.com/byli5/image/blob/main/calculator.png))
+
+***
+2020.12.26  周六
+### 关于实现计算器功能逻辑，技术细节的几点思考
+
+1. 当用户先输入的是运算符而不是运算操作数时，此时number为空，就无法解析第一个操作数。
+解决方法为：在用户按下“+-*/=”这些操作数时，我们应该先判断number里面是否有值，如果有继续处理，如果没有，在显示框中给出提示信息。
+实现代码如下：
+if(!number.toString().equals("")){
+//正常处理代码
+}
+else tField.setText("请先输入第一个操作数！");
+
+2. 当在做除法运算时，如果用户输入的第二个操作数为"0"，显然是不合法的。
+解决方法为：定义一个boolean类型的变量validFlag，默认为true，在做除法运算时候，当第二个操作数为0时，将该变量设置为false，并在文本框中给出提示信息。
+实现代码如下：``````````````````
+ //Judge whether divisor is zero
+ boolean validFlag = true;
+...
+ case "/":
+	if (new BigDecimal("0").equals(number2)){
+		validFlag = false;
+	}else {
+		result = number1.divide(number2);
+	}
+	break;
+
+if (validFlag) {
+	txtResult.setText(String.valueOf(result));
+}else {
+	txtResult.setText("除数不能为零");
+	validFlag = true;
+}	
+
+3. 关于浮点数计算精度的问题。
+解决方法:用两个BigDecimal对象去接收用户输入的操作数的值，而不用double类型类型，去操作加减乘除运算。
+BigDecimal number1 = new BigDecimal("0");
+BigDecimal number2 = new BigDecimal("0");
+
+4. 连乘积的问题。用第一次运算的结果作为下一次运算的操作数。
+解决方法：当一次运算结束后，将运算的结果赋值给number即可。
+number.append(result);
+
+
+
