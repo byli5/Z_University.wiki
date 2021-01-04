@@ -129,3 +129,14 @@ number.append(result);
 * 1.读《Java核心技术卷1》的书
 * 2.做了两个关于cmake的demo
 
+***
+**2020.1.3 周日**
+* 1.刷leetcode的题
+* 2.读《Java核心技术卷1》
+
+
+
+
+
+
+
