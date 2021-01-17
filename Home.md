@@ -140,8 +140,44 @@ number.append(result);
 * 2.搭建微软代码的开发环境
 * 1.读《Java核心技术卷1》
 
+***
+
+**2020.1.17  周日**
+
+### 关于计算表达式的接口
+> 计算表达式都按照String字符串去处理
+1. CalUtils类：
+ public static  String calculate(String str)-用于计算单个表达式的值
+ public static List<String> calculate(List<String> list)-用于计算多个表达式的值
+2. ReadMessage类：
+public List<String> readMessageFromTxt(String fileName)-按行读取文件中信息，并保存到List集合中
+3. CalUtisApplication类:
+主要用于接口的测试，首先从文件中读取多个表达式的值，保存到list集合中，然后调用CalUtils的方法，进行计算。
+
+### 关于微软计算器的代码
+
+首先搭建开发环境。
+1. 微软计算器的功能：
+* 标准计算器功能可提供基本操作，并在输入命令后立即对其进行评估。
+* 科学计算器功能可提供扩展的操作并使用操作顺序评估命令。
+* 程序员计算器功能，可为开发人员提供常见的数学运算，包括通用基础之间的转换。
 
 
+1. 应用架构
 
+* Windows计算器是为通用Windows平台（UWP）构建的C ++ / CX应用程序。计算器使用XAML UI框架，并且该项目遵循Model-View-ViewModel（MVVM）设计模式。
+**什么是MVVM？**
+https://docs.microsoft.com/en-us/windows/uwp/data-binding/data-binding-and-mvvm
+Model-View-ViewModel（MVVM）是用于将UI和非UI代码分离的UI体系结构设计模式。使用MVVM，您可以在XAML中以声明方式定义UI，并使用数据绑定标记将其链接到包含数据和命令的其他层。数据绑定基础结构提供了松散的耦合，可以使UI和链接的数据保持同步，并将用户输入路由到适当的命令。
+因为它提供了松散的耦合，所以数据绑定的使用减少了不同类型代码之间的硬依赖性。这使更改单个代码单元（方法，类，控件等）变得更加容易，而不会在其他单元中引起意外的副作用。这种解耦是关注点分离的一个示例，这是许多设计模式中的重要概念。
+
+**视图：**
+View层包含在Calculator项目中。该项目主要包含XAML文件和支持UI的各种自定义控件。App.xaml包含其他XAML文件将引用的许多静态资源和 主题资源。其代码隐藏文件App.xaml.cpp包含应用程序的主要入口点。启动时，它导航到主页。rootFrame->导航（MainPage :: typeid，参数）
+
+**数据绑定**
+计算器使用数据绑定来动态更新UI元素的属性
+
+**模型**
+计算器模式的模型包含在CalcManager项目中。它由三层组成：a CalculatorManager，依赖于a CalcEngine，依赖于Ratpack。
 
 
