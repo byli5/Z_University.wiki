@@ -179,9 +179,8 @@ View层包含在Calculator项目中。该项目主要包含XAML文件和支持UI
 ***
 **聊天室实现思路**
 
-![image-20210309195900488](C:\Users\LENOVO\AppData\Roaming\Typora\typora-user-images\image-20210309195900488.png)
-
 **聊天室界面**
+![聊天室界面](https://github.com/byli5/image/blob/main/%E8%81%8A%E5%A4%A9%E5%AE%A4%E7%95%8C%E9%9D%A2.png)
 
 1.创建一个JFrame，用于构建聊天室的界面。细分为三个部分。
 
@@ -201,8 +200,7 @@ View层包含在Calculator项目中。该项目主要包含XAML文件和支持UI
 
 **Socket通信模型**
 
-![image-20210309193821990](C:\Users\LENOVO\AppData\Roaming\Typora\typora-user-images\image-20210309193821990.png)
-
+![socket通信模型](https://github.com/byli5/image/blob/main/socket%E9%80%9A%E4%BF%A1%E6%A8%A1%E5%9E%8B.png)
 
 
 **服务端（A）：**
@@ -276,8 +274,7 @@ t1.start();
 
 示意图如下所示：
 
-![image-20210312215728660](C:\Users\LENOVO\AppData\Roaming\Typora\typora-user-images\image-20210312215728660.png)
-
+![多人聊天模型](https://github.com/byli5/image/blob/main/%E5%A4%9A%E4%BA%BA%E8%81%8A%E5%A4%A9%E6%A8%A1%E5%9E%8B.png)
 **2.如何把聊天记录放在文件里面**
 
 这就使用到java中的I/O流来实现，因为java中的及时通信一般都是在控制台上，可以使用流读取控制台上的数据，然后将数据写入文本文档中（这需要文件流来创建一个文件，需要判断一下改文件是否存在，不存在则创建）。
